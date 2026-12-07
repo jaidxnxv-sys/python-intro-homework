@@ -5,7 +5,7 @@ import requests
 url = "https://api.restcountries.com/countries/v5/region/Europe?response_fields=names.common,population"
 
 #api requests
-response = requests.get(url)
+response = requests.get(url, timeout=10)
 
 #response check
 response.raise_for_status()
