@@ -1,11 +1,16 @@
+import os
+
 import requests 
+
+API_KEY = os.getenv("REST_COUNTRIES_API_KEY")
+headers = {"Authorization": f"Bearer {API_KEY}"}
 
 url = ("https://api.restcountries.com/countries/v5"
     "?response_fields=names.common,capitals,region,population")
 
 def get_countries():
  try:
-    response = requests.get(url, timeout=10)
+    response = requests.get(url, headers=headers, timeout=10)
 
     if response.status_code != 200:
         print(f"Error: Recieved status code {response.status_code}")
