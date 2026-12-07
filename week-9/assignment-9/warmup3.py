@@ -2,7 +2,7 @@ import os
 import requests
 
 #api destination
-url = ""
+url = "https://api.restcountries.com/countries/v5/region/Europe?response_fields=names.common,population"
 
 #api requests
 response = requests.get(url)
