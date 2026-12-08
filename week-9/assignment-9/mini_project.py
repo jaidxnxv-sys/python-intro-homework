@@ -123,7 +123,7 @@ def main():
         if choice == "1":
             search = input("Enter a country name: ").strip()
 
-            matches = find_country(countries, search_name)
+            matches = find_country(countries, search)
             
             countries = find_country(countries, search)
             if countries:
