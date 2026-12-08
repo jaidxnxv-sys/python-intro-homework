@@ -51,21 +51,29 @@ def get_countries():
         return None
 
 
-def find_country(countries, search_name):
+
     """Find a country by its common name, ignoring case."""
+def find_country(countries, search_name):
+    """Find all countries whose names contain the search term, ignoring case."""
     if not countries:
-        return None
+        return []
 
     search_name = search_name.strip().lower()
     if not search_name:
-        return None
+        return []
+
+    matches = []
 
     for country in countries:
         country_name = country.get("name", "")
-        if isinstance(country_name, str) and country_name.lower() == search_name:
-            return country
 
-    return None
+        if (
+            isinstance(country_name, str)
+            and search_name in country_name.lower()
+        ):
+            matches.append(country)
+
+    return matches 
 
 
 def display_country(country):
@@ -115,10 +123,12 @@ def main():
         if choice == "1":
             search = input("Enter a country name: ").strip()
 
-            country = find_country(countries, search)
-
-            if country:
-                display_country(country)
+            matches = find_country(countries, search_name)
+            
+            countries = find_country(countries, search)
+            if countries:
+                for country in countries:
+                    display_country(country)
             else:
                 print(f"Country '{search}' not found.")
 
