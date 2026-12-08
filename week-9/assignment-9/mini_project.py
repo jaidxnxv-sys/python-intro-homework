@@ -126,8 +126,8 @@ def main():
             matches = find_country(countries, search)
             
            #countries = find_country(countries, search)
-            if countries:
-                for country in countries:
+            if matches:
+                for country in matches:
                     display_country(country)
             else:
                 print(f"Country '{search}' not found.")
@@ -140,12 +140,16 @@ def main():
             matches = filter_by_region(countries, region)
 
             if matches:
-                print(f"\nCountries in {region}:")
+                matches.sort(key=lambda country: country['population'], reverse=True)
+                
+
                 for country in matches:
-                    print(f"- {country['name']}")
+                    display_country(country)
             else:
                 print(f"No countries found in region '{region}'.")
 
+
+#3
         elif choice == "3":
             print("Goodbye!")
             break
