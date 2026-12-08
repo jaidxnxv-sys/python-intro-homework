@@ -77,7 +77,25 @@ def display_country(country):
     print(f"Population: {country.get('population', 'Unknown')}")
     print("--------------------------")
 
+#region filter
+def filter_by_region(countries, region):
+    """Return countries whose region matches case-insensitively."""
+    if not countries or not isinstance(region, str):
+        return []
 
+    region = region.strip().lower()
+    if not region:
+        return []
+
+    matches = []
+    for country in countries:
+        country_region = country.get("region")
+        if isinstance(country_region, str) and country_region.strip().lower() == region:
+            matches.append(country)
+
+    return matches
+
+#main
 def main():
     print("Loading country data...")
 
@@ -87,17 +105,43 @@ def main():
         return
 
     while True:
-        search = input("\nEnter a country name (or 'exit'): ").strip()
+        print("\n=== Country Explorer ===")
+        print("1. Search by name")
+        print("2. Filter by region")
+        print("3. Quit")
 
-        if search.lower() in ("quit", "exit"):
+        choice = input("Choose an option: ").strip()
+
+        if choice == "1":
+            search = input("Enter a country name: ").strip()
+
+            country = find_country(countries, search)
+
+            if country:
+                display_country(country)
+            else:
+                print(f"Country '{search}' not found.")
+
+        elif choice == "2":
+            region = input(
+                "Enter a region (Africa, Americas, Asia, Europe, Oceania): "
+            ).strip()
+
+            matches = filter_by_region(countries, region)
+
+            if matches:
+                print(f"\nCountries in {region}:")
+                for country in matches:
+                    print(f"- {country['name']}")
+            else:
+                print(f"No countries found in region '{region}'.")
+
+        elif choice == "3":
             print("Goodbye!")
             break
 
-        country = find_country(countries, search)
-        if country:
-            display_country(country)
         else:
-            print(f"Country '{search}' not found.")
+            print("Invalid option. Please choose 1, 2, or 3.")
 
 
 if __name__ == "__main__":
