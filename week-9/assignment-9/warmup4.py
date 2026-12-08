@@ -18,5 +18,5 @@ try:
         data = response.json()
         print(data)
 
-except requests.exception.RequestException as e:
+except requests.exception.RequestExceptions as e:
     print(f"Network Error: {e}")            
