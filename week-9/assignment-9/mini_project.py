@@ -2,16 +2,16 @@ import os
 
 import requests
 
-
+#api
 API_KEY = os.getenv("REST_COUNTRIES_API_KEY")
 headers = {"Authorization": f"Bearer {API_KEY}"}
-
+#url
 URL = ("https://api.restcountries.com/countries/v5"
        "?response_fields=names.common,capitals,region,population")
 
 
 def get_countries():
-    """Fetch and normalize country data from the REST Countries API."""
+    #Fetch and normalize country data from the REST Countries API.
     try:
         response = requests.get(URL, headers=headers, timeout=10)
 
