@@ -125,7 +125,7 @@ def main():
 
             matches = find_country(countries, search)
             
-            countries = find_country(countries, search)
+           #countries = find_country(countries, search)
             if countries:
                 for country in countries:
                     display_country(country)
